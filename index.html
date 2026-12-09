@@ -126,6 +126,15 @@ body.locked{
     overflow:hidden;
 }
 
+html:has(body.locked){
+    overflow:hidden;
+}
+
+#disclaimer,
+.disclaimer-panel{
+    overscroll-behavior:contain;
+}
+
 a{
     text-decoration:none;
     color:inherit;
@@ -4045,6 +4054,15 @@ var reduce = window.matchMedia(
 ).matches;
 
 
+/* ALWAYS START FROM THE TOP */
+if("scrollRestoration" in history){
+    history.scrollRestoration = "manual";
+}
+
+if(!/^#\/area\//.test(location.hash)){
+    window.scrollTo(0,0);
+}
+
 /* LOADER */
 function hideLoader(){
     var loader = $("#loader");
@@ -4090,6 +4108,10 @@ if(chk && btn && dis){
         dis.classList.add("hide");
 
         document.body.classList.remove("locked");
+
+        if(!/^#\/area\//.test(location.hash)){
+            jump(0);
+        }
 
         setTimeout(function(){
 
